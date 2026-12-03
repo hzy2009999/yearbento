@@ -20,10 +20,29 @@
   function loadSavedState() {
     try {
       const raw = localStorage.getItem(CFG.storageKeys.state);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.data && parsed.themeId) {
-        state = { ...state, ...parsed };
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.data && parsed.themeId) {
+          state = { ...state, ...parsed };
+        }
+      }
+    } catch (_) {}
+
+    // Support direct SEO deep links e.g. /?preset=dev-wrapped&mode=bento
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const presetParam = params.get("preset");
+      const modeParam = params.get("mode");
+      if (presetParam) {
+        const matched = PRESETS.find((p) => p.id === presetParam);
+        if (matched) {
+          state.presetId = matched.id;
+          state.mode = matched.defaultMode || "deck";
+          state.data = clone(matched.data);
+        }
+      }
+      if (modeParam === "bento" || modeParam === "deck") {
+        state.mode = modeParam;
       }
     } catch (_) {}
   }
