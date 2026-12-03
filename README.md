@@ -1,74 +1,71 @@
 <div align="center">
   <img src="assets/logo.png" width="92" alt="YearBento Logo" />
-  <h1>年迹 YearBento</h1>
-  <p><strong>100% 本地隐私 · 零后端 · 纯原生 Canvas 2D 渲染的 2026 年终述职与年度复盘 Bento 视觉工作台</strong></p>
+  <h1>年迹 YearBento — 10 秒生成 2026 年终述职与年度复盘 Bento 战报</h1>
+  <p><strong>不用登录 · 不上传云端敏感 KPI · 一键输出 16:9 三页述职幻灯片 &amp; 3:4 社交年度总结长图</strong></p>
+
   <p>
-    <a href="https://yearbento.pages.dev/"><strong>🚀 在线立即免费使用 (yearbento.pages.dev)</strong></a>
-    ·
-    <a href="#核心特性">核心特性</a>
-    ·
-    <a href="#ai-一键提炼流程">AI 提炼工作流</a>
-    ·
-    <a href="#离线增强套件与赞助">离线套件支持</a>
+    <a href="https://yearbento.pages.dev/?utm_source=github&utm_medium=readme_cta">
+      <img src="https://img.shields.io/badge/🚀_10秒在线免费试用-打开即用免安装-F59E0B?style=for-the-badge" alt="在线免费试用" />
+    </a>
+    <a href="https://yearbento.pages.dev/shuzhi/?utm_source=github">
+      <img src="https://img.shields.io/badge/📊_职场年终述职版-16:9_PPT-3B82F6?style=for-the-badge" alt="职场述职版" />
+    </a>
+    <a href="https://yearbento.pages.dev/okrs/?utm_source=github">
+      <img src="https://img.shields.io/badge/💻_研发与独立开发战报-Dev_Wrapped-10B981?style=for-the-badge" alt="研发战报版" />
+    </a>
+    <a href="https://yearbento.pages.dev/fupan/?utm_source=github">
+      <img src="https://img.shields.io/badge/✨_个人年度总结图-3:4_Bento-8B5CF6?style=for-the-badge" alt="个人年度总结" />
+    </a>
   </p>
 </div>
 
 <p align="center">
-  <img src="assets/og-preview.png" alt="年迹 YearBento 效果展示" width="100%" />
+  <a href="https://yearbento.pages.dev/?utm_source=github&utm_medium=hero_img">
+    <img src="assets/og-preview.png" alt="年迹 YearBento 实机预览" width="100%" />
+  </a>
 </p>
+
+> 💡 **强烈建议直接点击上方按钮在线使用（零配置 10 秒出图）**：[`https://yearbento.pages.dev/`](https://yearbento.pages.dev/?utm_source=github)  
+> 全部数据仅保存在你本地浏览器中，不经任何后台服务器，安全可用于公司内部年终述职汇报。
 
 ---
 
-## 为什么做「年迹 YearBento」？
+## 适用场景直达（点击即可预加载对应模板）
 
-每年 12 月写年终述职与年度复盘时，大家通常面临三个痛点：
-1. **排版耗时**：在 PPT 或在线设计工具里手动对齐几十个 Bento 卡片与图表极其繁琐。
-2. **隐私顾虑**：把真实的公司营收、KPI 数据与个人薪资上传到第三方云端 AI PPT 网站总觉得不放心。
-3. **跨端兼容差**：依赖第三方 DOM 截图库的网页工具容易出现字体错位、图片模糊或跨域空白。
-
-**年迹 YearBento** 采用 **100% Local-First（纯本地浏览器运算）** 架构，零后端服务器、零外链 CDN 依赖，10 秒将你的年度记录生成 **Apple Bento 风格「3:4 社交年度战报」与「16:9 三页述职幻灯片」**。
+| 使用场景 | 默认输出画幅 | 预置数据结构 | 在线直达链接 |
+| :--- | :--- | :--- | :--- |
+| **互联网产品 / 运营述职** | `16:9` 3 页幻灯片 | 营收/留存 KPI、S 级项目 Impact、Q1-Q4 里程碑、2027 OKR | [打开产品述职工作台](https://yearbento.pages.dev/?preset=pm-review&mode=deck&utm_source=github) |
+| **研发工程师 / 程序员年报** | `16:9` 3 页幻灯片 | 线上 SLA、P99 延迟、CI/CD 提效、云成本节省 | [打开研发战报工作台](https://yearbento.pages.dev/?preset=dev-wrapped&mode=deck&utm_source=github) |
+| **独立开发者 Build in Public** | `3:4` 社交战报 | 副业净收入、订单数、毛利率、12 月成长曲线 | [打开独立开发战报](https://yearbento.pages.dev/?preset=indie-hacker&mode=bento&utm_source=github) |
+| **个人年度复盘 / 朋友圈晒图** | `3:4` 社交战报 | 阅读完本、运动天数、储蓄率、城市足迹、新年 Flag | [打开个人年报模板](https://yearbento.pages.dev/?preset=personal-life&mode=bento&utm_source=github) |
+| **销售 / 大客户 BD 战报** | `16:9` 3 页幻灯片 | 年度回款额、KA 新签、NDR 净留存、2027 冲刺目标 | [打开销售战报模板](https://yearbento.pages.dev/?preset=sales-bd&mode=deck&utm_source=github) |
 
 ---
 
 ## 核心特性
 
-- 🔒 **100% 本地隐私安全**：所有文字、KPI、雷达分值仅保存在你自己的浏览器 `localStorage` 中，断网亦可运行，支持 JSON 存档导出/导入迁移。
-- 🎨 **双输出模式一键切换**：
-  - **3:4 年度战报模式**：适合小红书、朋友圈与年终总结晒图，包含年度关键词印章、4 项核心 KPI 进度条、高光项目卡、五维能力雷达、四季时间线、12 个月节律柱图与 2027 OKR。
-  - **16:9 述职幻灯片模式**：自动编排「总览与 KPI → 战绩与里程碑 → 能力雷达与 2027 OKR」完整 3 页汇报 Deck。
-- 🖼️ **零外部依赖原生 Canvas 2D 高清渲染**：自研像素级 CJK/拉丁字符换行与矢量绘制引擎，秒级导出 `1080×1440` / `1920×1080` 及超清高分 PNG，还支持生成可键盘翻页与打印 PDF 的独立 HTML5 演示包。
-- 🧩 **6 套职场与个人预设模板**：内置产品/运营、研发工程师、独立开发者、个人成长、销售 BD、季度复盘 6 套真实结构化范例，开箱即改。
+- 🔒 **100% 本地隐私安全**：纯浏览器 `localStorage` 与原生 Canvas 2D 运算，断网亦可运行，支持 JSON 存档导出/导入。
+- 🖼️ **零外部依赖高清导出**：自研原生 Canvas 2D 矢量绘图与 CJK 中英混排折行引擎（不依赖 html2canvas），直接导出 PNG 与支持键盘翻页 / 打印无边距 PDF 的独立 HTML5 演示包。
+- ✨ **AI 一键结构化填入（零 API 费用）**：复制内置 Prompt 连同你的零散周报发给 Kimi / 豆包 / DeepSeek / ChatGPT，把返回的 JSON 粘回工作台即刻自动排版全图。
 
 ---
 
-## AI 一键提炼流程（零 API 成本）
-
-1. 打开在线工作台 [yearbento.pages.dev](https://yearbento.pages.dev/)，点击顶部 **「✨ AI 一键填入」**；
-2. 复制内置结构化 Prompt，连同你零散的工作周报/备忘录发给任意顺手的模型（Kimi / 豆包 / DeepSeek / Claude / ChatGPT）；
-3. 将模型返回的 JSON 粘贴回工作台，即可 1 秒自动填充全部图表并导出图片。
-
----
-
-## 本地运行与技术栈
-
-本项目使用纯原生 `HTML5 + CSS3 + Vanilla JS + Canvas 2D` 构建，无需安装任何构建工具或 `node_modules`：
+## 本地运行（开发者）
 
 ```bash
 git clone https://github.com/hzy2009999/yearbento.git
 cd yearbento
-# 使用任意静态服务器运行即可（或直接用浏览器打开）
 python -m http.server 8080
 ```
 
 ---
 
-## 离线增强套件与赞助
+## 离线增强套件（支持作者继续迭代）
 
-网页基础版可免费在线完整编辑、使用 AI 导入、2 套经典主题及导出 PNG。如果你希望离线免打开网页直接使用，或支持独立开发者持续更新，可选购早鸟买断套件（¥19.9）：
-- **面包多自动发货**：[年迹 YearBento Pro 尊享套件](https://mbd.pub/o/bread/YZaWm5ZqbA==)（内含单文件离线 Pro 版、赠品《2027 交互式目标追踪 OS》与《AI 述职提炼 Prompt 手册》）
-- **爱发电备用主页**：[https://ifdian.net/a/cchzy](https://ifdian.net/a/cchzy)
+网页基础版可免费完整编辑、使用 AI 导入与基础导出。如果你需要 **离线免打开网页单文件 Pro 版 + 4 套高定设计师主题 + 4K 无水印 3x 导出 + 赠品《2027 交互式目标与习惯追踪工作台》+ 《AI 述职提炼 Prompt 手册》**，欢迎在面包多支持早鸟买断包（¥19.9 自动发货）：
 
----
+- **面包多自动发货**：[获取 YearBento Pro 完整离线套件（¥19.9）](https://mbd.pub/o/bread/YZaWm5ZqbA==)
+- **爱发电官方主页**：[https://ifdian.net/a/cchzy](https://ifdian.net/a/cchzy)
 
 ## License
 
