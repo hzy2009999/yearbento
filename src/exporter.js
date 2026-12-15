@@ -208,7 +208,7 @@ window.YearBentoExporter = (function () {
     ctx.fillText(`${data.authorName || ""} · ${data.period || ""}`, pad, h - 28);
     ctx.textAlign = "right";
     if (showWatermark) {
-      ctx.fillText("Generated with 年迹 YearBento · 免费版", w - pad, h - 28);
+      ctx.fillText("yearbento.pages.dev · 年迹免费版", w - pad, h - 28);
     } else {
       ctx.fillText(`${data.badge || "2026 年度报告"}`, w - pad, h - 28);
     }

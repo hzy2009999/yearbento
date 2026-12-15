@@ -3,13 +3,13 @@ window.YEARBENTO_CONFIG = {
   brandName: "年迹 YearBento",
   brandTagline: "100% 本地隐私 · 一键生成 2026 年终述职与年度 Bento 战报",
   version: "1.0.0",
-  earlyBirdPrice: "¥19.9",
-  regularPrice: "¥29.9",
-  supporterPrice: "¥49.9",
-  // Replace with live checkout URLs once partner registers 面包多 / 爱发电
+  earlyBirdPrice: "¥9.9",
+  regularPrice: "¥19.9",
+  supporterPrice: "¥29.9",
+  // Primary funnel unified on 面包多; keep afdianUrl empty so web UI does not split checkout traffic
   checkout: {
     mianbaoduoUrl: "https://mbd.pub/o/bread/YZaWm5ZqbA==",
-    afdianUrl: "https://ifdian.net/item/b11780a8eac611f192575254001e7c00",
+    afdianUrl: "",
     verifyWorkerUrl: "", // Optional Cloudflare Worker URL for automatic order verification
     isDemoCheckout: false
   },

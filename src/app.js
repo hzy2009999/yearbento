@@ -190,15 +190,26 @@
     </div>`;
   }
 
+  function renderProPreviewBanner(theme) {
+    if (isPro() || !theme.pro) return "";
+    return `
+      <div class="pro-preview-banner">
+        <span>👑 正在预览 Pro 高定主题「<strong>${escapeHtml(theme.name)}</strong>」 · 早鸟 ${CFG.earlyBirdPrice}（原价 ${CFG.regularPrice}）解锁高清无水印导出</span>
+        <button id="bannerUnlockProBtn" class="btn btn-pro" style="padding:5px 12px; font-size:12px;">⚡ ${CFG.earlyBirdPrice} 立即解锁</button>
+      </div>
+    `;
+  }
+
   function renderPreview() {
     const stage = document.getElementById("previewStage");
     const theme = getTheme();
     const d = state.data;
     const wm = shouldShowWatermark();
-    const footerText = wm ? "Generated with 年迹 YearBento · 免费版" : escapeHtml(d.badge || "2026 年度报告");
+    const footerText = wm ? "yearbento.pages.dev · 年迹免费版" : escapeHtml(d.badge || "2026 年度报告");
+    let cardHtml = "";
 
     if (state.mode === "bento") {
-      stage.innerHTML = `
+      cardHtml = `
         <article class="bento-poster" style="background:${theme.bgGradient}; color:${theme.textPrimary};">
           <div class="b-card" style="background:${theme.cardBg}; border-color:${theme.cardBorder};">
             <div class="b-hero-row">
@@ -392,7 +403,7 @@
         `;
       }
 
-      stage.innerHTML = `
+      cardHtml = `
         <article class="bento-deck" style="background:${theme.bgGradient}; color:${theme.textPrimary};">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span class="b-chip" style="background:${theme.accentSoft}; color:${theme.accentText};">${escapeHtml(d.badge)}</span>
@@ -405,6 +416,14 @@
           </div>
         </article>
       `;
+    }
+
+    stage.innerHTML = renderProPreviewBanner(theme) + cardHtml;
+    const bannerUnlockBtn = document.getElementById("bannerUnlockProBtn");
+    if (bannerUnlockBtn) {
+      bannerUnlockBtn.addEventListener("click", () => {
+        openProModal(`「${theme.name}」为 Pro 高定主题 · 早鸟 ${CFG.earlyBirdPrice} 解锁全部 6 套主题与无水印导出`);
+      });
     }
   }
 
@@ -493,14 +512,14 @@
       `;
     } else {
       el.innerHTML = `
-        <div style="font-size:12px; font-weight:700; margin-bottom:10px; color:#E2E8F0;">选择视觉主题（2 套免费 + 4 套 Pro 设计师主题）</div>
+        <div style="font-size:12px; font-weight:700; margin-bottom:10px; color:#E2E8F0;">选择视觉主题（2 套免费可导出 + 4 套 Pro 免费试看）</div>
         <div class="theme-grid">
           ${THEMES.map((t) => {
             const locked = t.pro && !pro;
             return `
               <button class="theme-card ${state.themeId === t.id ? "active" : ""}" data-theme-id="${t.id}">
                 <div class="theme-swatch" style="background:${t.bgGradient};">
-                  <span class="theme-badge ${t.pro ? "pro" : ""}">${locked ? "🔒 Pro" : t.badge}</span>
+                  <span class="theme-badge ${t.pro ? "pro" : ""}">${locked ? "👑 试看" : t.badge}</span>
                 </div>
                 <div style="font-size:13px; font-weight:700;">${t.name}</div>
                 <div style="font-size:11px; color:#94A3B8; margin-top:3px;">${t.description}</div>
@@ -607,14 +626,13 @@
       btn.addEventListener("click", () => {
         const t = THEMES.find((x) => x.id === btn.dataset.themeId);
         if (!t) return;
-        if (t.pro && !isPro()) {
-          openProModal(`「${t.name}」为 Pro 主题，升级后解锁全部 6 套设计师配色`);
-          return;
-        }
         state.themeId = t.id;
         persistState();
         renderEditor();
         renderPreview();
+        if (t.pro && !isPro()) {
+          showToast(`已切换为「${t.name}」Pro 预览，解锁 ${CFG.earlyBirdPrice} 即可无水印导出`);
+        }
       });
     });
 
@@ -720,7 +738,7 @@
       status.textContent = "✅ 当前已是 Pro 版，已解锁全部 6 套主题、3x 无水印导出与 HTML 述职演示包！";
       status.style.color = "#34D399";
     } else {
-      status.textContent = customMsg || "面包多付款后立即自动展示激活码与离线礼包下载，粘贴即可秒解锁全部 Pro 权益。";
+      status.textContent = customMsg || `限时早鸟 ${CFG.earlyBirdPrice}（原价 ${CFG.regularPrice}）：面包多付款后立即自动发货激活码，粘贴即可秒解锁全部权益。`;
       status.style.color = "#FBBF24";
     }
     openModal("proModal");
@@ -810,8 +828,21 @@
       });
     });
 
-    // Export Buttons
-    document.getElementById("exportFreePngBtn").addEventListener("click", () => runExport(1, false));
+    // Export Buttons (Free allows 1x PNG for 3:4 Bento or 16:9 Slide 1 on free themes; Pro unlocks all themes, slides 2/3, 3x & HTML5 deck)
+    document.getElementById("exportFreePngBtn").addEventListener("click", () => {
+      if (!isPro()) {
+        const theme = getTheme();
+        if (theme.pro) {
+          openProModal(`「${theme.name}」为 Pro 高定主题：早鸟 ${CFG.earlyBirdPrice}（原价 ${CFG.regularPrice}）解锁即可无水印导出，或先切换左侧「极简瑞士白 / 暗夜曜石金」免费导出`);
+          return;
+        }
+        if (state.mode === "deck" && state.activeSlide > 0) {
+          openProModal(`16:9 完整述职第 ${state.activeSlide + 1} 页导出为 Pro 专属权益（第 1 页总览与 3:4 年度战报支持免费导出）· 早鸟 ${CFG.earlyBirdPrice} 解锁全套 3 页与 HTML5 演示包`);
+          return;
+        }
+      }
+      runExport(1, false);
+    });
     document.getElementById("exportHdBtn").addEventListener("click", () => {
       if (!isPro()) {
         openProModal("3x 4K 超清无水印导出为 Pro 专属权益");
